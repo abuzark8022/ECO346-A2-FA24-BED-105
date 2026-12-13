@@ -4,7 +4,8 @@
 **Section:** B  
 **Language:** Python  
 **Focus country:** Viet Nam (VNM)  
-**Country set:** Viet Nam (focus), Finland (FIN), India (IND), Indonesia (IDN), Bahrain (BHR), and Pakistan (PAK) as the common benchmark.
+**Country set:** Viet Nam (focus), Finland (FIN), India (IND), Indonesia (IDN), Bahrain (BHR), and Pakistan (PAK) as the common benchmark.  
+**Repository:** <https://github.com/abuzark8022/ECO346-A2-FA24-BED-105>
 
 All data are read directly from the course repository at run time; no local copies of the data are used.
 
@@ -51,6 +52,18 @@ ECO346-A2-FA24-BED-105/
 
 ---
 
+## Method notes (background, not part of the word-limited answers)
+
+- **Goalpost score.** A min–max rescaling to [0, 1] with fixed bounds. The bounds are normative choices, so the scores show distance from an agreed goal, not a data-driven distribution.
+- **Arithmetic vs geometric mean.** The arithmetic mean is compensatory: a high score can offset a low one. The geometric mean is non-compensatory and penalises low scores, so I2 ≤ I1 for the same five components.
+- **Spearman rank correlation.** The correlation of ranks, not levels. It captures any monotonic association, is robust to outliers, and is unchanged by the log transform because logging preserves the ranking.
+- **σ-convergence.** A fall over time in the cross-country standard deviation of log GDP per capita. It is distinct from β-convergence, which asks whether poorer countries grow faster.
+- **HP filter and moving average.** The HP filter (λ = 100 for annual data) separates a smooth trend from a cycle; its endpoints are sensitive to the terminal observations. A centred five-year moving average needs two future years, so it stops two years before the end of the sample.
+- **Event time.** Each country is aligned at its own doubling year (t = 0), so the comparison is about proportional growth around a common milestone rather than about the same calendar year.
+- **Small multiples vs parallel coordinates.** Small multiples make each country's shape and its gap from the mean easy to see and avoid overplotting; cross-country comparisons of exact values require switching panels. Parallel coordinates make those cross-country comparisons easy but overplot six lines and obscure individual shapes.
+
+---
+
 ## Question 1 — Ranking the world three ways
 
 <img src="figures/fig1_ranks_slopegraph.svg" alt="Figure 1: slopegraph of world ranks under I1, I2 and I3" width="100%">
@@ -66,7 +79,7 @@ ECO346-A2-FA24-BED-105/
 | India | 103 | 98 | 107 |
 | Pakistan | 116 | 117 | 128 |
 
-**Answer (~120 words).** Changing the indicator set moved my countries more than changing the formula. Viet Nam stays 87th under I1 and I2 and rises to 75th under I3; Indonesia, Bahrain and Pakistan shift by six to twelve places once women's participation enters, while Finland does not move. Across all 137 countries the average absolute rank change is 4.4 for I1 → I3 but only 2.5 for I1 → I2. The five core indicators are strongly correlated, so the arithmetic and geometric means order countries almost identically (rank correlation 0.99). Because women's participation is almost uncorrelated with the other five, adding it injects independent information and reshuffles the table. Caveat: a single league table is not a welfare ranking — ranks hide small gaps and depend on goalposts, weights and components.
+**Answer (~120 words).** On average, changing the indicator set moved my countries more than changing the formula. Viet Nam stays 87th under I1 and I2 and rises to 75th under I3; Indonesia, Bahrain and Pakistan move six to twelve places once women's participation enters, while Finland does not move. Across all 137 countries the mean absolute rank change is 4.4 for I1 → I3 but only 2.5 for I1 → I2. The five core indicators are strongly correlated, so the two means order countries almost identically (rank correlation 0.99). Women's participation is almost uncorrelated with the other five, so adding it injects independent information and reshuffles the table. Caveat: a reader should not conclude that one country is unambiguously better; ranks hide small gaps and depend on goalposts, weights and components.
 
 **Reported value:** the focus country (Viet Nam) is ranked **87 (I1)**, **87 (I2)** and **75 (I3)** in the world.
 
@@ -78,7 +91,7 @@ ECO346-A2-FA24-BED-105/
 
 <img src="figures/fig2b_country_profiles.svg" alt="Figure 2b: profiles of the six countries on the six goalpost scores" width="100%">
 
-**Answer (~120 words).** (i) Women's labour-force participation is the least correlated indicator: its mean absolute Spearman correlation with the other seven is 0.04, with a maximum of only 0.13 (GDP per capita). Including it adds a largely independent dimension, so I3 ranks countries on something beyond the income–health–education bundle. (ii) Bahrain departs from the heatmap: near-top GDP per capita, life expectancy and internet use, yet tertiary enrolment is only 0.58—well below what its income predicts—and female participation is 0.42, below the 137-country mean, so its schooling and participation do not track its income. (iii) I chose small multiples because they make each country's profile shape and its gap from the world mean easy to read; the cost is that comparing exact values between two countries requires switching panels.
+**Answer (~120 words).** (i) Women's labour-force participation is least correlated with the other seven indicators: its mean absolute Spearman correlation is 0.04, and its largest is only 0.13 (with GDP per capita). Including it adds a largely independent dimension, so I3 is less a pure income–health–education index and more a broader gender-inclusive one. (ii) Bahrain departs from the heatmap: its income, life-expectancy and internet scores are near the top (0.96, 0.94, 1.00), but tertiary enrolment is only 0.58 versus about 0.74 predicted by its income, and female participation is 0.42, below the 137-country mean. (iii) I chose small multiples because they make each country's profile shape and its gap from the world mean easy to read; the cost is that comparing exact values across countries requires switching panels.
 
 **Reported value:** the least correlated indicator is **women's labour-force participation** (`lfp_female`); its mean absolute rank correlation with the other seven indicators is **0.04**.
 
@@ -88,7 +101,7 @@ ECO346-A2-FA24-BED-105/
 
 <img src="figures/fig3_focus_four_views.svg" alt="Figure 3: four views of GDP per capita for Viet Nam" width="100%">
 
-**Answer (~150 words).** (i) Panel (b), the log axis, gives the truer picture. Equal proportional increases become equal vertical distances, so Viet Nam's sustained growth reads as a fairly steady climb; on the linear axis the same record looks flat before 1990 and explosive afterwards, because each later year adds a larger absolute amount. (ii) I set the base year to 1990, just after the Đổi Mới reforms, so the index isolates the post-reform record while still showing four decades below 100. Another base only rescales the line: with 2000, every earlier year would sit below 100, so the pre-2000 record would read as a shortfall to be made up rather than as growth. (iii) Over 2018–2022 the centred five-year average ends in 2020, since 2021–2022 need future observations, and its last point averages 2018–2022; the HP filter continues to 2022 but, lacking future data, its endpoints are revised and overshoot the recorded 2021–2022 values.
+**Answer (~150 words).** (i) Panel (b), the log axis, gives the truer picture of growth. On a log scale equal proportional increases are equal vertical distances, so Viet Nam's sustained expansion reads as a fairly steady climb; on the linear axis the same record looks flat before 1990 and explosive afterwards because each later year adds a larger absolute amount. (ii) I chose 1990, just after the Đổi Mới reforms, so the index isolates the post-reform record while still showing four decades below 100. The base year is only a normalization: another base rescales the line, and with 2000 every earlier year would sit below 100, making the pre-2000 record look like a shortfall rather than growth. (iii) The centred five-year average ends in 2020 because 2021–2022 need future observations; its last point averages 2018–2022. The HP filter runs to 2022 but, lacking future data, its endpoints are revised and overshoot the recorded 2021–2022 values.
 
 **Reported values:** base year = **1990**; average annual growth of GDP per capita over 1950–2022 = **2.83 %**.
 
@@ -102,7 +115,7 @@ ECO346-A2-FA24-BED-105/
 
 <img src="figures/fig4c_sigma_convergence.svg" alt="Figure 4c: sigma convergence, six countries versus all 141" width="100%">
 
-**Answer (~150 words).** (i) My six countries diverged slightly: the standard deviation of log GDP per capita rose from 0.80 in 1950 to 0.86 in 2022. The world diverged much more, from 0.94 to 1.27, so the six-country group looks unusually stable — largely because it mixes already-rich Finland and Bahrain with fast-growing Viet Nam. (ii) Figure 4b shows timing that 4a hides. In calendar time Viet Nam looks poor throughout; in event time, aligned at the year each country doubled its 1950 income (Finland 1969, Bahrain 1973, Indonesia 1977, Pakistan 1983, India 1989, Viet Nam 1995), we see how growth behaved around the same proportional milestone and that Viet Nam's doubling came decades after Finland's. (iii) Six countries are a tiny, non-random sample: their dispersion depends on which six are chosen and on a single outlier, so it cannot support general claims about global convergence.
+**Answer (~150 words).** (i) My six countries diverged slightly: the standard deviation of log GDP per capita rose from 0.80 in 1950 to 0.86 in 2022. The world diverged much more, from 0.94 to 1.27. The six-country group looks unusually stable: only India and Pakistan swapped rank, and the gaps widened only modestly, while Finland and Bahrain stayed at the top. (ii) Figure 4b shows timing that 4a hides. In calendar time Viet Nam looks poor throughout; in event time, aligned at each country's doubling year (Finland 1969, Bahrain 1973, Indonesia 1977, Pakistan 1983, India 1989, Viet Nam 1995), we see how growth behaved around the same proportional milestone and that Viet Nam's doubling came more than two decades after Finland's. (iii) Six countries are a tiny, non-random sample: their dispersion depends on which six are chosen and on single outliers, so it cannot support general claims about global convergence; σ-convergence is also not β-convergence.
 
 **Reported values:** doubling year of the focus country (Viet Nam) = **1995**; standard deviation of log GDP per capita across the six countries = **0.80 in 1950** and **0.86 in 2022** (the same statistic for all 141 countries is 0.94 and 1.27).
 
