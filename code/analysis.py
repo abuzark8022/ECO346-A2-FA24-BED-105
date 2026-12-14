@@ -329,7 +329,7 @@ def figure1():
     figure_title(
         fig,
         "Figure 1. World ranks of the six countries under three indices",
-        "137 countries · latest available value 2019–2024 · rank 1 = highest",
+        "137 countries - latest available value 2019-2024 - rank 1 = highest",
     )
     fig.subplots_adjust(left=0.08, right=0.98, top=0.86, bottom=0.14)
     source_note(
@@ -387,12 +387,12 @@ def figure2a():
     figure_title(
         fig,
         "Figure 2a. How the eight indicators move together",
-        "Spearman rank correlations · 137 countries · GDP per capita in logs · clustered order",
+        "Spearman rank correlations - 137 countries - GDP per capita in logs - clustered order",
     )
     fig.subplots_adjust(left=0.20, right=0.97, top=0.86, bottom=0.20)
     source_note(
         fig,
-        "Rows and columns follow average-linkage clustering on 1 − ρ so that co-moving indicators are adjacent. Source: wdi_multi.csv.",
+        "Rows and columns follow average-linkage clustering on 1 - ? so that co-moving indicators are adjacent. Source: wdi_multi.csv.",
     )
     save(fig, "fig2a_correlation_heatmap.svg")
 
@@ -436,7 +436,7 @@ def figure2b():
         style_axes(ax, "y")
         ax.tick_params(axis="x", length=0)
     for ax in axes[:, 0]:
-        ax.set_ylabel("Goalpost score (0–1)")
+        ax.set_ylabel("Goalpost score (0-1)")
     mean_handle = Line2D(
         [0],
         [0],
@@ -463,7 +463,7 @@ def figure2b():
     )
     source_note(
         fig,
-        "Solid lines are countries (one panel each). Scores are (x − min)/(max − min), clipped to [0, 1]; under-5 mortality is reversed and GDP pc is in logs. Source: wdi_multi.csv.",
+        "Solid lines are countries (one panel each). Scores are (x - min)/(max - min), clipped to [0, 1]; under-5 mortality is reversed and GDP pc is in logs. Source: wdi_multi.csv.",
     )
     save(fig, "fig2b_country_profiles.svg")
 
@@ -548,7 +548,7 @@ def figure3(y):
         color=ACCENT,
         lw=2.0,
         ls="--",
-        label="HP trend (λ = 100)",
+        label="HP trend (lambda = 100)",
     )
     ax.set_title("(d) Log GDP pc with MA and HP trend", loc="left")
     ax.set_ylabel("ln GDP per capita")
@@ -561,15 +561,15 @@ def figure3(y):
         ax.xaxis.set_major_locator(mticker.MultipleLocator(10))
     figure_title(
         fig,
-        "Figure 3. Viet Nam: four views of GDP per capita, 1950–2022",
-        "Level, log level, index (1990 = 100), and trend–cycle decomposition",
+        "Figure 3. Viet Nam: four views of GDP per capita, 1950-2022",
+        "Level, log level, index (1990 = 100), and trend-cycle decomposition",
     )
     fig.subplots_adjust(
         left=0.07, right=0.98, top=0.86, bottom=0.08, hspace=0.34, wspace=0.22
     )
     source_note(
         fig,
-        "Source: Maddison Project Database 2023 (mpd2023.csv). GDP per capita in 2011 international dollars. The moving average is centered with a full five-year window; the HP filter uses λ = 100.",
+        "Source: Maddison Project Database 2023 (mpd2023.csv). GDP per capita in 2011 international dollars. The moving average is centered with a full five-year window; the HP filter uses lambda = 100.",
     )
     save(fig, "fig3_focus_four_views.svg")
 
@@ -653,7 +653,7 @@ def figure4a(piv, keep):
         )
     figure_title(
         fig,
-        "Figure 4a. The world's income trajectories, 1950–2022",
+        "Figure 4a. The world's income trajectories, 1950-2022",
         "Log GDP per capita; the six countries are highlighted and labeled at 2022",
     )
     fig.subplots_adjust(left=0.08, right=0.84, top=0.86, bottom=0.11)
@@ -795,12 +795,12 @@ def figure4c(piv, keep):
     figure_title(
         fig,
         "Figure 4c. Sigma convergence: dispersion of log GDP per capita",
-        "Sample SD (n − 1); six countries 0.80 → 0.86, world 0.94 → 1.27",
+        "Sample SD (n - 1); six countries 0.80 -> 0.86, world 0.94 -> 1.27",
     )
     fig.subplots_adjust(left=0.10, right=0.98, top=0.86, bottom=0.12)
     source_note(
         fig,
-        "Source: mpd2023.csv. A fall in the SD indicates σ-convergence; a rise indicates divergence.",
+        "Source: mpd2023.csv. A fall in the SD indicates sigma-convergence; a rise indicates divergence.",
     )
     save(fig, "fig4c_sigma_convergence.svg")
 
